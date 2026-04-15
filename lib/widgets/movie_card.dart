@@ -20,14 +20,18 @@ class MovieCard extends StatelessWidget {
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10)),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(10),
+                bottomLeft: Radius.circular(10),
+              ),
               child: SizedBox(
                 height: 150,
                 width: 100,
                 child: Image.network(
                   '${AppConstants.imageBaseUrl}${movie.posterPath}',
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => const Icon(Icons.broken_image, color: Colors.grey),
+                  errorBuilder: (context, error, stackTrace) =>
+                      const Icon(Icons.broken_image, color: Colors.grey),
                 ),
               ),
             ),
@@ -38,12 +42,19 @@ class MovieCard extends StatelessWidget {
                 children: [
                   Text(
                     movie.originalTitle,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 8),
-                  Text('Yayın: ${movie.releaseDate}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                  Text(
+                    'Yayın: ${movie.releaseDate}',
+                    style: const TextStyle(color: Colors.grey, fontSize: 13),
+                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -51,7 +62,10 @@ class MovieCard extends StatelessWidget {
                       const SizedBox(width: 5),
                       Text(
                         "${movie.voteAverage.toStringAsFixed(1)} / 10",
-                        style: const TextStyle(color: Color(0xFF46D369), fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          color: Color(0xFF46D369),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),

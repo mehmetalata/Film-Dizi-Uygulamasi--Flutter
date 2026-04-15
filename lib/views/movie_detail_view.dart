@@ -26,9 +26,9 @@ class MovieDetailView extends StatelessWidget {
                 subject: datas.originalTitle,
               );
             },
-            icon: Icon(Icons.share, color: Colors.white),
+            icon: const Icon(Icons.share, color: Colors.white),
           ),
-         FavoriteButton(movieId: datas.id),
+          FavoriteButton(movie: datas),
         ],
       ),
       body: SingleChildScrollView(
@@ -41,7 +41,7 @@ class MovieDetailView extends StatelessWidget {
                   width: double.infinity,
                   height: 450,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => SizedBox(
+                  errorBuilder: (context, error, stackTrace) => const SizedBox(
                     height: 450,
                     child: Icon(
                       Icons.broken_image,
@@ -57,46 +57,49 @@ class MovieDetailView extends StatelessWidget {
                     backgroundColor: Colors.black.withOpacity(0.5),
                     child: IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.arrow_back, color: Colors.white),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
                     ),
                   ),
                 ),
               ],
             ),
             Padding(
-              padding: EdgeInsetsGeometry.all(16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     datas.originalTitle,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(Icons.star, color: Colors.amber, size: 20),
-                      SizedBox(width: 5),
+                      const Icon(Icons.star, color: Colors.amber, size: 20),
+                      const SizedBox(width: 5),
                       Text(
                         "${datas.voteAverage.toStringAsFixed(1)} Puan",
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Color(0xFF46D369),
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(width: 20),
+                      const SizedBox(width: 20),
                       Text(
                         datas.releaseDate.split('-')[0],
-                        style: TextStyle(color: Colors.grey, fontSize: 16),
+                        style: const TextStyle(
+                          color: Colors.grey,
+                          fontSize: 16,
+                        ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 25),
+                  const SizedBox(height: 25),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton.icon(
@@ -116,18 +119,18 @@ class MovieDetailView extends StatelessWidget {
                           }
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
+                            const SnackBar(
                               content: Text("Bu film için fragman bulunamadı."),
                             ),
                           );
                         }
                       },
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.play_arrow,
                         color: Colors.black,
                         size: 30,
                       ),
-                      label: Text(
+                      label: const Text(
                         'Fragman İzle',
                         style: TextStyle(
                           color: Colors.black,
@@ -138,14 +141,14 @@ class MovieDetailView extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadiusGeometry.circular(5),
+                          borderRadius: BorderRadius.circular(5),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
                       ),
                     ),
                   ),
-                  SizedBox(height: 30),
-                  Text(
+                  const SizedBox(height: 30),
+                  const Text(
                     "Özet",
                     style: TextStyle(
                       color: Colors.white,
@@ -153,10 +156,10 @@ class MovieDetailView extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Text(
                     datas.overview,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 16,
                       height: 1.5,
@@ -173,8 +176,8 @@ class MovieDetailView extends StatelessWidget {
 }
 
 class FavoriteButton extends StatefulWidget {
-  final int movieId;
-  const FavoriteButton({super.key, required this.movieId});
+  final AppModel movie;
+  const FavoriteButton({super.key, required this.movie});
 
   @override
   State<FavoriteButton> createState() => _FavoriteButtonState();
@@ -186,11 +189,11 @@ class _FavoriteButtonState extends State<FavoriteButton> {
   @override
   void initState() {
     super.initState();
-    _loadFavoriteStatus(); 
+    _loadFavoriteStatus();
   }
 
   void _loadFavoriteStatus() async {
-    bool result = await FavoriteService.isFavorite(widget.movieId);
+    bool result = await FavoriteService.isFavorite(widget.movie.id);
     if (mounted) {
       setState(() {
         isFav = result;
@@ -206,15 +209,18 @@ class _FavoriteButtonState extends State<FavoriteButton> {
         color: isFav ? Colors.red : Colors.white,
       ),
       onPressed: () async {
-        await FavoriteService.toggleFavorite(widget.movieId);
+        // Tüm film objesini servise gönderiyoruz
+        await FavoriteService.toggleFavorite(widget.movie);
         setState(() {
-          isFav = !isFav; // Rengi anında değiştir
+          isFav = !isFav;
         });
-        
+
         ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(isFav ? "Favorilere eklendi" : "Favorilerden çıkarıldı"),
+            content: Text(
+              isFav ? "Favorilere eklendi" : "Favorilerden çıkarıldı",
+            ),
             backgroundColor: isFav ? Colors.green : Colors.redAccent,
             duration: const Duration(milliseconds: 700),
           ),

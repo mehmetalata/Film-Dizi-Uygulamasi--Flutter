@@ -17,6 +17,7 @@ class AppModel {
 
   factory AppModel.fromJson(Map<String, dynamic> json) {
     return AppModel(
+      // null güvenliğini (null safety) garantiye alıyoruz
       originalTitle: json['original_title']?.toString() ?? "İsimsiz Film",
       posterPath: json['poster_path']?.toString() ?? "",
       releaseDate: json['release_date']?.toString() ?? "Bilinmiyor",
@@ -24,5 +25,16 @@ class AppModel {
       overview: json['overview']?.toString() ?? "Özet bulunamadı.",
       id: json['id'] ?? 0,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'original_title': originalTitle,
+      'poster_path': posterPath,
+      'release_date': releaseDate,
+      'vote_average': voteAverage,
+      'overview': overview,
+      'id': id,
+    };
   }
 }
